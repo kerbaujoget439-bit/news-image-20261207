@@ -53,7 +53,7 @@ STORIES = [
     ("STRAIT OF HORMUZ", "US F-16 downed by friendly fire",
      "CENTCOM: jet hit by incorrect targeting from another US aircraft",
      "plane", "conflict"),
-    ("UKRAINE", "Russian strikes wound 24 in Zaporizhzhia",
+    ("UKRAINE", "Strikes wound 24 in Zaporizhzhia",
      "Three children among the injured in Sunday's attacks",
      "blast", "conflict"),
     ("NIGERIA", "Plateau attacks toll rises to 80",
@@ -104,8 +104,8 @@ STORIES = [
     ("USA", "OpenAI plans own chip 'Jalape\u00f1o'",
      "Texas site up to 300 MW, reports say",
      "chip", "tech"),
-    ("SPACE", "Asteroid 2026 XF1 passes closer than Moon",
-     "195,386 km today - inside the Moon's orbit",
+    ("SPACE", "Asteroid passes closer than Moon",
+     "2026 XF1: 195,386 km today - inside the Moon's orbit",
      "asteroid", "science"),
     ("CHESS", "Gukesh-Sindarov draw in Game 10",
      "World Championship stays level after Game 10",
@@ -125,6 +125,24 @@ STORIES = [
     ("CANADA", "Federal by-elections today",
      "Voters go to the polls in ridings across the country",
      "vote", "politics"),
+    ("NEW ZEALAND", "Black Ferns win Cape Town 41-10",
+     "50th World Series title; Kelsey Teneti player of the final",
+     "star", "sport"),
+    ("TAIWAN", "Taiwan probes AI chip diversion",
+     "Economy ministry working with US; studying wider export controls",
+     "chip", "tech"),
+    ("USA", "DOJ probes ex-Megaspeed chief",
+     "CBS: FBI examining Alice Huang over foreign-agent laws; no charges",
+     "gavel", "politics"),
+    ("FIFA", "FIFA rivals meet to oust Infantino",
+     "Diallo and Tashima meet in Belfast today after Sunday's speech",
+     "govt", "politics"),
+    ("EURO 2028", "Euro 2028 hosts must qualify",
+     "Draw in Belfast: all four hosts enter qualifying; two places reserved",
+     "flag", "sport"),
+    ("EUROZONE", "Eurozone Q3 GDP due today",
+     "Third estimate expected to confirm 0.4% quarterly growth",
+     "chart", "business"),
 ]
 
 
@@ -309,30 +327,30 @@ def main():
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
 
-    # ---- Masthead ----
-    d.rectangle([0, 0, W, 158], fill=NAVY)
-    d.rectangle([0, 158, W, 164], fill=RED)
-    f_title = font(SERIF_B, 52)
-    f_date = font(SANS_B, 44)
-    f_sub = font(SANS, 16)
+    # ---- Masthead (slimmed to make room for row 6 + footer) ----
+    d.rectangle([0, 0, W, 136], fill=NAVY)
+    d.rectangle([0, 136, W, 141], fill=RED)
+    f_title = font(SERIF_B, 50)
+    f_date = font(SANS_B, 42)
+    f_sub = font(SANS, 15)
     title = "THE WORLD IN ONE DAY"
-    d.text(((W - d.textlength(title, font=f_title)) / 2, 12), title,
+    d.text(((W - d.textlength(title, font=f_title)) / 2, 8), title,
            font=f_title, fill=(255, 255, 255))
     date = "MONDAY  \u00b7  7 DECEMBER 2026"
-    d.text(((W - d.textlength(date, font=f_date)) / 2, 66), date,
+    d.text(((W - d.textlength(date, font=f_date)) / 2, 58), date,
            font=f_date, fill=GOLD)
-    sub = "Thirty stories from the day's news \u2014 as reported by 00:15 UTC, 7 December 2026"
-    d.text(((W - d.textlength(sub, font=f_sub)) / 2, 122), sub,
+    sub = "Thirty-six stories from the day's news \u2014 as reported by 00:30 UTC, 7 December 2026"
+    d.text(((W - d.textlength(sub, font=f_sub)) / 2, 106), sub,
            font=f_sub, fill=(200, 208, 224))
 
-    # ---- Grid 6 x 5 ----
+    # ---- Grid 6 x 6 ----
     margin, gap = 10, 8
-    grid_top, grid_bottom = 174, 1014
+    grid_top, grid_bottom = 150, 970
     cw = (W - 2 * margin - 5 * gap) / 6
-    ch = (grid_bottom - grid_top - 4 * gap) / 5
-    f_tag = font(SANS_B, 11)
-    f_head = font(SANS_B, 13)
-    f_det = font(SANS, 10.5)
+    ch = (grid_bottom - grid_top - 5 * gap) / 6
+    f_tag = font(SANS_B, 10.5)
+    f_head = font(SANS_B, 12)
+    f_det = font(SANS, 9.5)
 
     for i, (tag, head, det, ic, cat) in enumerate(STORIES):
         r, c = divmod(i, 6)
@@ -343,23 +361,32 @@ def main():
         d.rounded_rectangle([x0, y0, x1, y1], radius=6, fill=CARD,
                             outline=(200, 200, 205), width=1)
         # tag bar
-        d.rounded_rectangle([x0, y0, x1, y0 + 20], radius=6, fill=color)
-        d.rectangle([x0, y0 + 10, x1, y0 + 20], fill=color)
-        d.text((x0 + 7, y0 + 3.5), tag, font=f_tag, fill=(255, 255, 255))
+        d.rounded_rectangle([x0, y0, x1, y0 + 19], radius=6, fill=color)
+        d.rectangle([x0, y0 + 10, x1, y0 + 19], fill=color)
+        d.text((x0 + 7, y0 + 3), tag, font=f_tag, fill=(255, 255, 255))
         # pictogram
-        icon(d, ic, x0 + cw / 2, y0 + 48, 17, color)
-        # headline (max 3 lines)
+        icon(d, ic, x0 + cw / 2, y0 + 40, 13, color)
+        # headline (max 2 lines)
         lines = wrap(d, head, f_head, cw - 14)
-        y = y0 + 74
-        for ln in lines[:3]:
+        assert len(lines) <= 2, f"headline wraps to {len(lines)} lines: {head!r}"
+        y = y0 + 58
+        for ln in lines[:2]:
             d.text((x0 + 7, y), ln, font=f_head, fill=INK)
-            y += 16
+            y += 14.5
         # detail (max 3 lines)
         dlines = wrap(d, det, f_det, cw - 14)
-        y += 2
+        assert len(dlines) <= 3, f"detail wraps to {len(dlines)} lines: {det!r}"
+        y += 1
         for ln in dlines[:3]:
             d.text((x0 + 7, y), ln, font=f_det, fill=MUTED)
-            y += 13
+            y += 11
+
+    # ---- Footer: sources strip ----
+    d.rectangle([0, 978, W, 1014], fill=NAVY_D)
+    f_src = font(SANS, 12)
+    src = "Sources: Reuters \u00b7 AP \u00b7 CBS \u00b7 AAP \u00b7 Eurostat \u00b7 UEFA \u00b7 Rugby Australia"
+    d.text(((W - d.textlength(src, font=f_src)) / 2, 989), src,
+           font=f_src, fill=(200, 208, 224))
 
     img.save(OUT, optimize=True)
     print("saved", OUT)

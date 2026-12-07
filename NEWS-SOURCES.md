@@ -1,12 +1,12 @@
 # News sources — Monday 7 December 2026
 
 Built at ~00:15 UTC on 7 December 2026, so the poster covers the day
-as reported by then. A story counts if it happened, was first
-reported, or takes place on 7 December 2026 in any time zone. Where a
-story's event was on 6 December, the tile is framed on what was
-reported or named on 7 December.
+as reported by then. Revised ~00:45 UTC to 36 stories. A story counts
+if it happened, was first reported, or takes place on 7 December 2026
+in any time zone. Where a story's event was on 6 December, the tile
+is framed on what was reported or named on 7 December.
 
-## Stories on the poster (30)
+## Stories on the poster (36)
 
 1. **Israel — Eisenkot forms a government.** Announced late Sunday
    (told President Herzog he had formed a government); reported
@@ -76,9 +76,40 @@ reported or named on 7 December.
 29. **USA — Pearl Harbor: 85th anniversary.** Remembrance Day
     observance, flags at half-staff (7 Dec).
 30. **Canada — Federal by-elections today.** Voting on 7 Dec.
+31. **New Zealand — Black Ferns win Cape Town 41-10.** The final
+    was played Sunday 6 Dec in Cape Town, but the result was reported
+    on 7 Dec in New Zealand/Australia (Rugby Australia live blog
+    dated Monday December 7; AAP); 50th World Series title, Kelsey
+    Teneti player of the final.
+32. **Taiwan — Taiwan probes AI chip diversion.** Reuters dateline
+    TAIPEI, Dec 7: economy ministry cooperating with US authorities
+    investigating transshipment of AI servers to China; studying
+    wider export controls.
+33. **USA — DOJ probes ex-Megaspeed chief.** CBS News reported
+    6:30 p.m. Dec 6 EST that the Justice Department is investigating
+    former Megaspeed executive Alice Huang over possible foreign-agent
+    violations; that is 7 Dec 07:30 in Tokyo. Tile says "probes" and
+    "no charges" — she has not been charged.
+34. **FIFA — FIFA rivals meet to oust Infantino.** Diallo's
+    "moral crisis" speech was Sunday 6 Dec in Belfast (Reuters/AP);
+    the tile is framed on the meeting that takes place Monday 7 Dec:
+    Diallo and Tashima meet in Belfast to discuss campaign strategy.
+35. **Euro 2028 — Euro 2028 hosts must qualify.** Qualifying draw
+    held 6 Dec 18:00 CET in Belfast (UEFA); that is 7 Dec 02:00 in
+    Tokyo, and the draw outcome was reported through 7 Dec. All four
+    hosts enter qualifying; only two places reserved for hosts.
+36. **Eurozone — Eurozone Q3 GDP due today.** Eurostat releases the
+    third estimate of Q3 GDP on Monday 7 Dec (10:00 GMT), after this
+    poster was built; the tile is framed as "due today" and "expected
+    to confirm 0.4% quarterly growth" (consensus; first two estimates
+    were 0.4% QoQ / 1.3% YoY). No figure is presented as released.
 
 ## Checked and EXCLUDED
 
+- **Anthropic + OpenAI post-quantum cryptography** — DROPPED in
+  the revision: the joint statement was published 2026-12-05
+  (anthropic.com) and reported Saturday 5 Dec, not 7 Dec. It fails
+  the date rule despite wide 7 Dec coverage of the story.
 - **F1 Abu Dhabi race result (Verstappen beat Piastri)** — the race
   was 6 Dec, not 7 Dec.
 - **Bondi Hanukkah gathering of 15,000** — evening of 6 Dec Sydney.
