@@ -23,6 +23,13 @@ Barrow's re-election in Gambia, the Houthi drone strike on Riyadh's
 Faisaliah Tower, and the Gaza airstrike that killed Hamas's military
 chief. Later Monday developments are for a later revision.
 
+Revision vs the draft: one invented detail removed (the chess tile
+no longer names a host city), the Le Pen–Meloni pictogram replaced
+(the handshake read as glasses), the Ratcliffe headline shortened so
+it no longer strands a word on a third line, the Kallas detail line
+rewritten to say what she actually said, and "Jalapeño" spelled with
+its ñ.
+
 ## Run
 
 ```
@@ -35,7 +42,7 @@ the IHDR dimensions (at most 1024x1024) and the 1 MiB size cap.
 
 ## Verification
 
-- `entry.png` is 1024x1024, 136,961 bytes (limit 1,048,576).
+- `entry.png` is 1024x1024, 136,655 bytes (limit 1,048,576).
 - `main.py` run twice in clean directories writes byte-identical
   output (sha256 checked).
 - Render checked visually at full size and at 300px wide: header

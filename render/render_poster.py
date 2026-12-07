@@ -70,7 +70,7 @@ STORIES = [
      "govt", "politics"),
     ("ITALY", "Le Pen meets Meloni in Rome",
      "Far-right leaders hold talks on Sunday",
-     "handshake", "politics"),
+     "govt", "politics"),
     ("BRAZIL", "Court backs cut to Bolsonaro sentence",
      "Supreme Court majority backs law easing the 27-year term",
      "gavel", "politics"),
@@ -78,10 +78,10 @@ STORIES = [
      "Ukrainian leader questions Trump and Putin in Sunday interview",
      "globe", "politics"),
     ("EU", "Kallas: Kushner took in Russia's line",
-     "EU foreign policy chief speaks out on 7 December",
+     "Kallas says the envoy absorbed Moscow's narratives",
      "mic", "politics"),
-    ("USA", "Putin 'does not want peace for now'",
-     "CIA director Ratcliffe at the Reagan Defense Forum",
+    ("USA", "Putin 'does not want peace'",
+     "CIA director Ratcliffe: 'not for now' at Reagan Forum",
      "mic", "politics"),
     ("NEW ZEALAND", "Luxon takes finance in cabinet rejig",
      "Caretaker cabinet reshuffled; Labour wins a second recount",
@@ -101,7 +101,7 @@ STORIES = [
     ("AUSTRALIA", "1.5m teen accounts removed by Meta",
      "Since the under-16s social-media ban began",
      "phone", "tech"),
-    ("USA", "OpenAI plans own chip 'Jalapeno'",
+    ("USA", "OpenAI plans own chip 'Jalape\u00f1o'",
      "Texas site up to 300 MW, reports say",
      "chip", "tech"),
     ("SPACE", "Asteroid 2026 XF1 passes closer than Moon",
@@ -214,12 +214,6 @@ def icon(d, kind, cx, cy, s, color):
         d.line([(cx, cy + s * 0.2), (cx, cy - s)], fill=color, width=3)
         d.polygon([(cx, cy - s), (cx + s * 0.7, cy - s * 0.3), (cx, cy - s * 0.3)],
                   fill=color)
-    elif kind == "handshake":
-        d.ellipse([cx - s * 0.85, cy - s * 0.35, cx - s * 0.1, cy + s * 0.35],
-                  outline=color, width=3)
-        d.ellipse([cx + s * 0.1, cy - s * 0.35, cx + s * 0.85, cy + s * 0.35],
-                  outline=color, width=3)
-        d.line([(cx - s * 0.85, cy), (cx + s * 0.85, cy)], fill=color, width=3)
     elif kind == "gavel":
         d.rectangle([cx - s * 0.7, cy - s * 0.9, cx + s * 0.7, cy - s * 0.4],
                     fill=color)
